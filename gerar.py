@@ -2,6 +2,7 @@
 """Gera as páginas de site/ com o mesmo cabeçalho, menu e rodapé.
 Uso: python3 gerar.py. Textos de serviços, portfólio, equipe, avaliações e dúvidas ficam em site/js/dados.js."""
 V = 20
+URL = "https://josehplacencia.github.io/site_salao/"  # endereço publicado; troque se usar domínio próprio
 WA = 'data-zap="Olá! Vim pelo site e queria agendar um horário." href="https://wa.me/5527996317759"'
 NAV = [("servicos.html", "Serviços e valores"), ("portfolio.html", "Portfólio"), ("equipe.html", "Equipe"),
        ("avaliacoes.html", "Avaliações"), ("duvidas.html", "Dúvidas"), ("contato.html", "Contato")]
@@ -34,7 +35,8 @@ def pagina(arq, titulo, desc, corpo, final, tema):
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="img/hero.jpg">
+<meta property="og:url" content="{URL}{"" if arq == "index.html" else arq}">
+<meta property="og:image" content="{URL}img/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23745b42'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='%23fff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script>{INTRO}</script>
